@@ -26,12 +26,12 @@ EYE_HORIZONTAL_THRESHOLD = 0.18
 EYE_VERTICAL_THRESHOLD = 0.16
 
 # Head sensitivity
-HEAD_YAW_THRESHOLD = 18
-HEAD_PITCH_THRESHOLD = 10
+HEAD_YAW_THRESHOLD = 25
+HEAD_PITCH_THRESHOLD = 18
 
 # Snapshot duration
-HORIZONTAL_HOLD_SECONDS = 1.5
-VERTICAL_HOLD_SECONDS = 1.5
+HORIZONTAL_HOLD_SECONDS = 3.0
+VERTICAL_HOLD_SECONDS = 3.0
 
 SNAPSHOT_COOLDOWN = 3.0
 
@@ -488,9 +488,10 @@ try:
                     elif head_pitch > HEAD_PITCH_THRESHOLD:
                         head_status = "DOWN"
 
+                    elif head_pitch < -HEAD_PITCH_THRESHOLD:
+                        head_status = "UP"
+
                     else:
-                        # Head-pose UP detection disabled.
-                        # Eye-based UP detection remains enabled.
                         head_status = "CENTER"
 
                     # --------------------------
@@ -619,3 +620,4 @@ finally:
 
     cap.release()
     cv2.destroyAllWindows()
+
